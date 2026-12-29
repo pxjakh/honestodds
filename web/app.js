@@ -41,6 +41,20 @@ function hover(n, text) {
 }
 const line = (pts) => pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join("");
 
+/* ---------- where answers come from: the local server, or engine.js on the public website ---------- */
+const local = {
+  meta: () => fetch("/api/meta").then((r) => r.json()),
+  evidence: () => fetch("/api/evidence").then((r) => r.json()),
+  async odds(q) {
+    const r = await fetch("/api/odds", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(q) });
+    const d = await r.json();
+    if (!r.ok) throw new Error(typeof d.detail === "string" ? d.detail : "Please check the amounts and the month.");
+    return d;
+  },
+};
+const online = typeof engine !== "undefined";
+const source = online ? { meta: engine.meta, evidence: engine.evidence, odds: engine.answer } : local;
+
 /* ---------- goal view ---------- */
 function question() {
   return { as_of: $("asof").value, years: state.years, pot: +$("pot").value, goal: +$("goal").value,
@@ -50,13 +64,14 @@ async function ask() {
   const mine = ++ticket;
   $("mixOut").textContent = $("mix").value + "%";
   $("limitOut").textContent = $("limit").value + "%";
-  const r = await fetch("/api/odds", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(question()) });
-  const d = await r.json();
-  if (mine !== ticket) return;
-  if (!r.ok) {
-    $("hero").replaceChildren(el("p", { class: "error" }, typeof d.detail === "string" ? d.detail : "Please check the amounts and the month."));
+  let d;
+  try {
+    d = await source.odds(question());
+  } catch (e) {
+    if (mine === ticket) $("hero").replaceChildren(el("p", { class: "error" }, e.message));
     return;
   }
+  if (mine !== ticket) return;
   draw(d);
 }
 const later = () => { clearTimeout(timer); timer = setTimeout(ask, 120); };
@@ -285,7 +300,7 @@ function buttons(id, items, pick) {
   }));
 }
 async function start() {
-  [meta, evidence] = await Promise.all(["/api/meta", "/api/evidence"].map((u) => fetch(u).then((r) => r.json())));
+  [meta, evidence] = await Promise.all([source.meta(), source.evidence()]);
   $("asof").min = meta.first; $("asof").max = meta.last; $("asof").value = meta.last;
   buttons("years", meta.years.map((y) => [y, y + (y > 1 ? " years" : " year")]), (y) => { state.years = +y; press($("years"), y); ask(); });
   buttons("jump", [["1972-12", "Dec 1972"], ["1999-12", "Dec 1999"], ["2007-10", "Oct 2007"], [meta.last, "Latest"]], (v) => { $("asof").value = v; ask(); });
@@ -299,4 +314,4 @@ async function start() {
   tab(["goal", "record", "method"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "goal");
   await ask();
 }
-start().catch(() => $("hero").replaceChildren(el("p", { class: "error" }, "The local server did not answer. Start it again and reload.")));
+start().catch(() => $("hero").replaceChildren(el("p", { class: "error" }, online ? "The page did not load fully. Check your connection and reload." : "The local server did not answer. Start it again and reload.")));

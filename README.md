@@ -10,6 +10,12 @@ short from five models, tests all of them on every month since 1960, and holds b
 
 ![Odds before and after a shock](demo/charts/1_stress_delta.png)
 
+## Try it online
+
+**https://pxjakh.github.io/honestodds/** Nothing to install, and no account needed. The site runs in your browser with
+models fitted ahead of time by the code here. `make check-site` asks it and the Python app the same questions and
+compares every field.
+
 ## Run it
 
 Needs Python 3.11 or newer. Python packages install once; after that no network, account or key is used.
@@ -26,6 +32,8 @@ make run        # then open http://127.0.0.1:8000
 | `make reproduce` | Recomputes every published number and compares it with the saved ones | about 1 minute |
 | `make evaluate` | Same, and overwrites `artifacts/` | about 1 minute |
 | `make charts` | Redraws `demo/charts` | seconds |
+| `make site` | Builds the website into `site/` | about 30 seconds |
+| `make check-site` | Compares the website with the Python app (needs Node 18 or newer) | about 1 minute |
 
 Without `make` (for example on Windows):
 
@@ -82,6 +90,7 @@ public data -> only what was published by then -> five forecasters -> learned po
 | Stock-share rule, costs, performance | `src/honestodds/decision.py` |
 | Published evaluation | `src/honestodds/evaluate.py` |
 | Stress scenarios, answers, web server | `src/honestodds/service.py`, `api.py` |
+| The same answers without a server, for the website | `scripts/build_site.py`, `web/engine.js` |
 
 The maths, the timing rules and a record of every change made after first seeing test results are in
 [docs/method.md](docs/method.md).

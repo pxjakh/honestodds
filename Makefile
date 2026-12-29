@@ -4,7 +4,7 @@ BIN := $(VENV)/bin
 export PYTHONPATH := src
 export OMP_NUM_THREADS := 1
 
-.PHONY: install run test verify evaluate reproduce charts hygiene
+.PHONY: install run test verify evaluate reproduce charts site check-site hygiene
 
 install: $(BIN)/uvicorn
 $(BIN)/uvicorn: requirements.txt
@@ -29,6 +29,12 @@ reproduce: install    ## recompute and compare with the saved numbers
 
 charts: install
 	$(BIN)/python scripts/charts.py
+
+site: install         ## build the public website into site/
+	$(BIN)/python scripts/build_site.py
+
+check-site: site      ## compare the website with the Python app. Needs Node 18+.
+	$(BIN)/python scripts/check_site.py
 
 hygiene:
 	$(PY) scripts/hygiene.py
