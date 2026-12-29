@@ -1,0 +1,107 @@
+1
+00:00:00,500 --> 00:00:04,400
+This is HonestOdds, the goal
+calculator that checks its own odds.
+
+2
+00:00:04,600 --> 00:00:09,400
+Tuition is due in three years. A
+calculator says you're 87 percent safe.
+
+3
+00:00:09,600 --> 00:00:14,400
+But was a number like that
+ever right? We tested it.
+
+4
+00:00:15,200 --> 00:00:20,000
+Say it's December 1999. You
+have $24,000 and need $22,000.
+
+5
+00:00:20,200 --> 00:00:25,800
+With 60 percent in stocks, the estimate
+is a 13 percent chance of falling short.
+
+6
+00:00:26,000 --> 00:00:30,800
+Move everything into stocks,
+and it rises to 18 percent.
+
+7
+00:00:31,000 --> 00:00:35,800
+On the right are all five models.
+They don't agree, and we show that.
+
+8
+00:00:36,000 --> 00:00:40,400
+Here's what really happened next.
+
+9
+00:00:40,600 --> 00:00:44,800
+The pot ended near $19,200,
+so the goal was missed.
+
+10
+00:00:45,200 --> 00:00:50,400
+Now add a volatility spike:
+three wild months for stocks.
+
+11
+00:00:50,600 --> 00:00:55,400
+The textbook model barely
+moves: a tenth of a point.
+
+12
+00:00:55,600 --> 00:00:59,800
+But the market has switched regime, so
+the app holds back and gives a range.
+
+13
+00:01:00,200 --> 00:01:07,600
+A rate shock does the same. You get the
+reason, and no stock share is offered.
+
+14
+00:01:08,200 --> 00:01:15,600
+If the data feed is six months old,
+it says so and holds back again.
+
+15
+00:01:16,200 --> 00:01:24,400
+And if an input is missing, there's no
+number at all. A guess would be worse.
+
+16
+00:01:25,400 --> 00:01:29,600
+Here's the track record:
+every month since 1960.
+
+17
+00:01:29,800 --> 00:01:34,000
+At three years, the learned pool did about
+4 percent worse than the textbook model.
+
+18
+00:01:34,400 --> 00:01:39,400
+Trading on it didn't pay either, at
+zero, one or two times the costs.
+
+19
+00:01:39,600 --> 00:01:44,200
+So the learned pool is shown only
+when its past record is ahead.
+
+20
+00:01:45,000 --> 00:01:50,400
+This uses past US data. It can't
+foresee a crash, and it isn't advice.
+
+21
+00:01:50,600 --> 00:01:54,000
+What it can do is show you
+how far to trust a number.
+
+22
+00:01:54,200 --> 00:01:57,600
+I'm Palash Jakhotia. Thanks for watching.

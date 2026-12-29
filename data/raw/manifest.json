@@ -1,0 +1,20 @@
+{
+  "retrieved": "2026-12-28",
+  "files": {
+    "sp500_monthly.csv": {
+      "sha256": "e96e2bd1de6b39851a47cb9b031f4e427d5567716fa5b84b20bcbce401b2b540",
+      "source": "Robert J. Shiller, Online Data (shillerdata.com), via github.com/datasets/s-and-p-500",
+      "licence": "ODC-PDDL 1.0 (packaging)"
+    },
+    "french_monthly.csv": {
+      "sha256": "977b7bfc933bd016ff7dc50be637cf9d91dfa7c3a0d18f81631140e45b38535d",
+      "source": "Kenneth R. French Data Library, monthly factors to 2018-11, as redistributed in the Python package arch 9.0.0",
+      "licence": "Copyright Kenneth R. French; package NCSA"
+    },
+    "tbill_4week_daily.csv": {
+      "sha256": "4eb28ee7f4005c07225b4adbab0572965e63be11ff913c1a4db2e27c4c1707a0",
+      "source": "US Department of the Treasury, Daily Treasury Bill Rates, via github.com/datasets/us-treasury-bill-rates",
+      "licence": "US public domain"
+    }
+  }
+}
