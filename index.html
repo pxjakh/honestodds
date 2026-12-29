@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Palash Jakhotia">
+<title>HonestOdds: the goal calculator that checks its own odds</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#goal"><img src="logo.svg" alt="" width="34" height="34"><span>HonestOdds</span></a>
+  <nav aria-label="Sections">
+    <button data-tab="goal" aria-current="page">Your goal</button>
+    <button data-tab="record">Track record</button>
+    <button data-tab="method">How it works</button>
+  </nav>
+  <p class="notice">For learning only. Not investment advice.</p>
+</header>
+
+<main>
+<section id="tab-goal" class="tab">
+  <div class="lede">
+    <h1>Will the money be there when you need it?</h1>
+    <p>Pick a goal and a mix. Five models estimate the chance of falling short, and you see how much to trust them.</p>
+  </div>
+  <div class="cols">
+    <form id="controls" class="panel" autocomplete="off">
+      <label>You have <span class="money"><i>$</i><input id="pot" type="number" min="1" step="500" value="24000"></span></label>
+      <label>You need <span class="money"><i>$</i><input id="goal" type="number" min="1" step="500" value="22000"></span>
+        <small>In today's money</small></label>
+      <fieldset><legend>When you need it</legend><div class="seg" id="years"></div></fieldset>
+      <label>Share in stocks <output id="mixOut">60%</output>
+        <input id="mix" type="range" min="0" max="100" step="10" value="60">
+        <small>The rest is half 10-year Treasuries, half T-bills</small></label>
+      <label>Risk you could live with <output id="limitOut">10%</output>
+        <input id="limit" type="range" min="1" max="40" step="1" value="10"></label>
+      <label>Decision month <input id="asof" type="month"></label>
+      <div class="jump" id="jump"></div>
+    </form>
+
+    <div class="answer" aria-live="polite">
+      <section class="panel hero" id="hero"></section>
+      <section class="panel">
+        <h2>Stress it</h2>
+        <div class="stress" id="stress" role="group" aria-label="Stress scenario"></div>
+        <p class="muted" id="stressDetail"></p>
+        <div id="delta"></div>
+      </section>
+      <div class="two">
+        <section class="panel"><h2>Chance of falling short, by stock share</h2><div id="mixChart" class="chart"></div></section>
+        <section class="panel"><h2 id="pathTitle">What happened next</h2><div id="pathChart" class="chart"></div></section>
+      </div>
+    </div>
+  </div>
+  <section class="panel conds"><h2>Market conditions the models saw</h2><div id="conditions"></div></section>
+</section>
+
+<section id="tab-record" class="tab" hidden><div id="record"></div></section>
+
+<section id="tab-method" class="tab prose" hidden>
+  <h1>How it works</h1>
+  <ol class="steps">
+    <li><h3>Only what was known</h3><p>For any month, the models see figures published by then. Inflation arrives a month late, dividends three, earnings six. Buying happens the month after the decision.</p></li>
+    <li><h3>Five models</h3><p>A textbook Monte Carlo, plain history, similar past periods, a quantile forest and a regime simulation each give a full range of outcomes.</p></li>
+    <li><h3>A learned pool</h3><p>The five are blended. Models that scored well on finished periods gain weight, and the blend is corrected for past over- or under-confidence.</p></li>
+    <li><h3>The pool has to earn its place</h3><p>You see the pool's number only while its finished record beats the textbook model. Otherwise you see the textbook number.</p></li>
+    <li><h3>Holding back</h3><p>If inputs are missing or old, conditions are new, models are far apart or the market has just switched regime, you get a range and a reason, or no number.</p></li>
+  </ol>
+  <h2>What it cannot do</h2>
+  <ul>
+    <li>It cannot foresee crashes. Every estimate assumes the future resembles some part of 1926 to 2026 in the United States, a market that did unusually well.</li>
+    <li>Long goals have thin evidence. There are only about 12 separate five-year periods to test on.</li>
+    <li>Stock prices are monthly averages, so sharp falls within a month are smoothed.</li>
+    <li>Taxes, fund fees, regular deposits and your own situation are left out. The index could not be bought cheaply for much of this history.</li>
+    <li>Holding back is a precaution. In testing, held-back months were a little harder to forecast for one-year goals, but easier for three- and five-year goals.</li>
+    <li>For three- and five-year goals, the learned pool's warnings pointed the wrong way: months it called riskier turned out safer. For one year there was little link either way. See Track record.</li>
+  </ul>
+  <h2>Check for yourself</h2>
+  <ul>
+    <li>What your own funds hold and charge, and how they behaved in 1973-74, 2008 and 2022.</li>
+    <li>What you would do if the money fell short: wait, borrow or spend less.</li>
+    <li>Whether deposits or inflation-linked bonds fit the date better. They are not modelled here.</li>
+  </ul>
+  <h2>Sources</h2>
+  <ul>
+    <li>Stock prices, dividends, earnings, consumer prices and long rates: Robert J. Shiller, shillerdata.com.</li>
+    <li>T-bill returns to November 2018: Kenneth R. French Data Library. After that: US Treasury daily bill rates.</li>
+    <li>S&amp;P 500 is a trademark of S&amp;P Dow Jones Indices LLC, which has no connection with this project.</li>
+  </ul>
+  <p>Built by Palash Jakhotia.</p>
+</section>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
